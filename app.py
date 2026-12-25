@@ -146,4 +146,11 @@ if enviado:
                 st.caption("Tire um print e poste nos Stories me marcando! 🎄")
 
             except Exception as e:
-                st.error(f"Erro ao consultar os elfos: {e}")
+                error_details = getattr(e, "body", None)
+                if error_details is None and getattr(e, "response", None) is not None:
+                    error_details = e.response.text
+
+                error_message = f"Erro ao consultar os elfos: {e}"
+                if error_details:
+                    error_message += f"\nDetalhes da API: {error_details}"
+                st.error(error_message)
