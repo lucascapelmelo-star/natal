@@ -4,20 +4,88 @@ from openai import OpenAI
 # Configuração da página
 st.set_page_config(page_title="Veredito do Polo Norte 2026", page_icon="🎅", layout="centered")
 
-# Esconde o menu superior, ícone do GitHub e rodapé
-hide_st_style = """
-            <style>
-            #MainMenu {visibility: hidden;}
-            footer {visibility: hidden;}
-            header {visibility: hidden;}
-            </style>
-            """
-st.markdown(hide_st_style, unsafe_allow_html=True)
+# Visual natalino
+st.markdown(
+    """
+    <style>
+    .stApp {
+        background:
+            radial-gradient(ellipse at 50% 0%, rgba(22, 91, 51, 0.42), transparent 55%),
+            #0E1117;
+    }
+    .block-container {
+        max-width: 760px;
+        padding-top: 2.5rem;
+        padding-bottom: 3rem;
+    }
+    [data-testid="stHeader"], #MainMenu, footer {
+        visibility: hidden;
+    }
+    .holiday-banner {
+        padding: 1rem 1.25rem;
+        margin: 0 auto 1.5rem;
+        border: 1px solid rgba(244, 208, 111, 0.55);
+        border-radius: 18px;
+        background: linear-gradient(120deg, rgba(115, 24, 32, 0.88), rgba(22, 91, 51, 0.88));
+        color: #FFE8A3;
+        text-align: center;
+        font-size: 1rem;
+        letter-spacing: 0.04em;
+        box-shadow: 0 10px 35px rgba(0, 0, 0, 0.22);
+    }
+    h1, h2, h3 {
+        color: #FFF7E5 !important;
+    }
+    h1 {
+        text-align: center;
+        text-shadow: 0 2px 18px rgba(212, 36, 38, 0.35);
+    }
+    [data-testid="stForm"] {
+        padding: 1.4rem 1.5rem 1rem;
+        border: 1px solid rgba(244, 208, 111, 0.35);
+        border-radius: 18px;
+        background: rgba(22, 91, 51, 0.22);
+        box-shadow: 0 14px 38px rgba(0, 0, 0, 0.22);
+    }
+    [data-testid="stTextInput"] label {
+        color: #F7EBD0 !important;
+        font-weight: 600;
+    }
+    [data-testid="stTextInput"] input {
+        border-radius: 10px;
+        border-color: rgba(244, 208, 111, 0.4);
+        background-color: rgba(14, 17, 23, 0.82);
+    }
+    [data-testid="stFormSubmitButton"] button {
+        width: 100%;
+        min-height: 3rem;
+        border: 0;
+        border-radius: 12px;
+        background: linear-gradient(100deg, #B91F2A, #D42426 55%, #B91F2A);
+        color: white;
+        font-size: 1.05rem;
+        font-weight: 700;
+        box-shadow: 0 6px 20px rgba(212, 36, 38, 0.3);
+        transition: transform 150ms ease, box-shadow 150ms ease;
+    }
+    [data-testid="stFormSubmitButton"] button:hover {
+        color: white;
+        transform: translateY(-2px);
+        box-shadow: 0 9px 24px rgba(212, 36, 38, 0.42);
+    }
+    [data-testid="stMarkdownContainer"] hr {
+        border-color: rgba(244, 208, 111, 0.38);
+    }
+    </style>
+    """,
+    unsafe_allow_html=True,
+)
 
-# Efeito de neve logo ao abrir
+# Neve
 st.snow()
 
 # Título e introdução
+st.markdown('<div class="holiday-banner">✨ ❄️ &nbsp; EDIÇÃO ESPECIAL DE NATAL 2026 &nbsp; ❄️ ✨</div>', unsafe_allow_html=True)
 st.title("🎅 Tribunal de Natal da IA")
 st.subheader("Descubra se em 2026 você merece presente ou carvão!")
 st.write("Conte 3 coisas que você fez esse ano e a IA oficial do Polo Norte vai dar o seu veredito.")
@@ -32,7 +100,7 @@ with st.form("veredito_form"):
     feito2 = st.text_input("2. Uma gafe ou vacilo que você cometeu:")
     feito3 = st.text_input("3. Um objetivo que você cumpriu (ou procrastinou):")
 
-    enviado = st.form_submit_button("⚖️ Julgar meu 2026!")
+    enviado = st.form_submit_button("🎁 ⚖️ Julgar meu 2026! 🎄")
 
 # Lógica da IA usando NVIDIA NIM
 if enviado:
