@@ -22,8 +22,8 @@ st.title("🎅 Tribunal de Natal da IA")
 st.subheader("Descubra se em 2026 você merece presente ou carvão!")
 st.write("Conte 3 coisas que você fez esse ano e a IA oficial do Polo Norte vai dar o seu veredito.")
 
-# Configuração da API Key da NVIDIA (no Streamlit Cloud você coloca nos Secrets como NVIDIA_API_KEY)
-api_key = st.secrets.get("NVIDIA_API_KEY") or st.text_input("Cole sua API Key da NVIDIA (nvapi-...):", type="password")
+# A chave da API deve ser configurada nos Secrets do Streamlit como NVIDIA_API_KEY
+api_key = st.secrets.get("NVIDIA_API_KEY")
 
 # Formulário para a pessoa preencher
 with st.form("veredito_form"):
