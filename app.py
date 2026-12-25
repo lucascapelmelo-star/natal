@@ -137,7 +137,12 @@ if enviado:
                     max_tokens=400
                 )
 
-                resultado = response.choices[0].message.content
+                msg = response.choices[0].message
+                resultado = (
+                    msg.content
+                    or getattr(msg, "reasoning_content", None)
+                    or "Os elfos se enrolaram no papel de presente! Tente clicar novamente."
+                )
 
                 st.success("Julgamento concluído!")
                 st.markdown("---")
