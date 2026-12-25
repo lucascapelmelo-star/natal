@@ -18,8 +18,12 @@ st.markdown(
         padding-top: 2.5rem;
         padding-bottom: 3rem;
     }
-    [data-testid="stHeader"], #MainMenu, footer {
-        visibility: hidden;
+    #MainMenu, footer, header,
+    .viewerBadge_container__1QSob,
+    .viewerBadge_link__1S137,
+    [data-testid="manage-app-button"],
+    [data-testid="stToolbar"] {
+        display: none !important;
     }
     .holiday-banner {
         padding: 1rem 1.25rem;
