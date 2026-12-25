@@ -131,7 +131,7 @@ if enviado:
                 """
 
                 response = client.chat.completions.create(
-                    model="meta/llama-3.3-70b-instruct",
+                    model="nvidia/llama-3.3-nemotron-super-49b-v1.5",
                     messages=[{"role": "user", "content": prompt}],
                     temperature=0.7,
                     max_tokens=400
