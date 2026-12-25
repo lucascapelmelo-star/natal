@@ -4,6 +4,16 @@ from openai import OpenAI
 # Configuração da página
 st.set_page_config(page_title="Veredito do Polo Norte 2026", page_icon="🎅", layout="centered")
 
+# Esconde o menu superior, ícone do GitHub e rodapé
+hide_st_style = """
+            <style>
+            #MainMenu {visibility: hidden;}
+            footer {visibility: hidden;}
+            header {visibility: hidden;}
+            </style>
+            """
+st.markdown(hide_st_style, unsafe_allow_html=True)
+
 # Efeito de neve logo ao abrir
 st.snow()
 
