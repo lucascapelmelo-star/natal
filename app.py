@@ -131,7 +131,7 @@ if enviado:
                 """
 
                 response = client.chat.completions.create(
-                    model="meta/llama-4-maverick-17b-128e-instruct",
+                    model="google/gemma-3-12b-it",
                     messages=[{"role": "user", "content": prompt}],
                     temperature=0.7,
                     max_tokens=400
