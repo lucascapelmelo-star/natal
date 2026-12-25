@@ -131,7 +131,7 @@ if enviado:
                 """
 
                 response = client.chat.completions.create(
-                    model="google/gemma-3-12b-it",
+                    model="nvidia/nemotron-3.5-lightning-30b-a3b",
                     messages=[{"role": "user", "content": prompt}],
                     temperature=0.7,
                     max_tokens=400
