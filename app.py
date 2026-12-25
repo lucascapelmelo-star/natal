@@ -76,6 +76,9 @@ st.markdown(
     [data-testid="stMarkdownContainer"] hr {
         border-color: rgba(244, 208, 111, 0.38);
     }
+    [data-testid="stCaptionContainer"] {
+        text-align: center;
+    }
     </style>
     """,
     unsafe_allow_html=True,
@@ -89,6 +92,7 @@ st.markdown('<div class="holiday-banner">✨ ❄️ &nbsp; EDIÇÃO ESPECIAL DE 
 st.title("🎅 Tribunal de Natal da IA")
 st.subheader("Descubra se em 2026 você merece presente ou carvão!")
 st.write("Conte 3 coisas que você fez esse ano e a IA oficial do Polo Norte vai dar o seu veredito.")
+st.info("🔒 **Privacidade:** Nenhum dado é salvo ou enviado para mim. O texto vai direto para a IA gerar seu veredito e some assim que você fecha a página!")
 
 # A chave da API deve ser configurada nos Secrets do Streamlit como NVIDIA_API_KEY
 api_key = st.secrets.get("NVIDIA_API_KEY")
@@ -159,3 +163,5 @@ if enviado:
                 if error_details:
                     error_message += f"\nDetalhes da API: {error_details}"
                 st.error(error_message)
+
+st.caption("Feito por Lucas Capel 🎄")
