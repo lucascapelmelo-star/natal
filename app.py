@@ -63,7 +63,7 @@ if enviado:
                 """
 
                 response = client.chat.completions.create(
-                    model="meta/llama-3.1-8b-instruct", # Você pode trocar por outro modelo do build.nvidia.com
+                    model="meta/llama-3.3-70b-instruct",
                     messages=[{"role": "user", "content": prompt}],
                     temperature=0.7,
                     max_tokens=400
